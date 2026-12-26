@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Mom's recipe collection</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Our family recipe collection.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23b3202c%27/><path d=%27M5 8h22v17H5z%27 fill=%27%23fff%27/><path d=%27M5 13h22%27 stroke=%27%23b3202c%27 stroke-width=%272%27/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1615);--ink:light-dark(#26201f,#f3ebe8);--dim:light-dark(#6a5f5c,#b9aca7);--card:light-dark(#fff,#272020);--line:light-dark(#b9d3ea,#3b4a5a);--red:light-dark(#b3202c,#ef7a80);--band:light-dark(#b3202c,#7d1620);--flag:light-dark(#fff0b8,#4d3f10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Patrick Hand","Comic Sans MS",cursive;font-weight:400;line-height:1.1;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--band);color:#fff;padding-block:28px 22px}
+h1{font-size:clamp(36px,6vw,52px)}header p{margin:8px 0 18px;max-width:64ch}
+button,input,select{font:inherit;color:inherit;min-height:44px}
+:focus-visible{outline:3px solid #2f7fd0;outline-offset:2px}
+.f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.f>*{background:#fff;color:#26201f;border:0;border-radius:6px;padding:0 14px;width:100%;color-scheme:light}
+.k{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}.k label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:#2f7fd0;flex:none}
+#n{margin:20px 0 0;color:var(--dim)}
+section h2{font-size:30px;color:var(--red);border-bottom:2px solid var(--red);padding:26px 0 6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:28px}
+.g button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;cursor:pointer;align-content:center}
+.g button:hover b{color:var(--red)}.g small{color:var(--dim);font-size:14px;grid-column:1}.g i{font-style:normal;font-size:13px;grid-column:2;grid-row:1}
+.fl{background:var(--flag);border-radius:4px;padding:1px 7px;align-self:start}
+dialog{width:min(960px,100vw);max-width:100vw;max-height:100dvh;height:min(100dvh,1000px);border:0;padding:0;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000a}
+.bar{position:sticky;top:0;z-index:1;background:var(--card);display:flex;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.bar button{background:none;border:1px solid var(--line);border-radius:6px;padding:0 14px;cursor:pointer}#x{margin-left:auto}
+.b{padding:18px 20px 40px}.b h2{font-size:clamp(32px,5vw,42px);border-bottom:2px solid var(--red);padding-bottom:8px;overflow-wrap:break-word}
+.m{color:var(--dim);margin:8px 0 14px}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px}
+.b h3{font-size:24px;color:var(--red);margin:14px 0 4px}.b ul{list-style:none;margin:0;padding:0}.b li{border-bottom:1px solid var(--line);padding:5px 0}.b li.h{font-weight:700;border:0;padding-top:14px}
+.b p{margin:0 0 10px}.q{background:var(--flag);border-radius:6px;padding:12px 16px;margin:14px 0}.q p:last-child{margin:0}
+.ok{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+figure{margin:12px 0}figcaption{color:var(--dim);font-size:14px;margin-bottom:4px}figure div{overflow:auto;max-height:80vh}figure img{display:block;width:100%;cursor:zoom-in}figure.z img{width:1800px;max-width:none;cursor:zoom-out}
+@media(max-width:640px){.f,.two{grid-template-columns:minmax(0,1fr)}.two{gap:0}}
+@media print{header,main,.bar,figure,.o{display:none!important}dialog{position:static;width:100%;height:auto;max-height:none;color:#000;background:#fff;overflow:visible}.b li,.b p{break-inside:avoid}}
+footer{padding:36px 0 60px;color:var(--dim);font-size:14px}
+</style></head><body>
+<header><div class="w"><h1>Mom's recipe collection</h1>
+<p>Mom's cards, clippings and cookbook favorites, all in one place. Every recipe has a photo of the original.</p>
+<div class="f"><input id="s" type="search" placeholder="Search a name, ingredient or person" aria-label="Search recipes"><select id="c" aria-label="Category"><option value="">All categories</option></select></div>
+</div></header>
+<main class="w"><p id="n" role="status">Opening the recipe box…</p><div id="l"></div>
+<footer>10x sugar is powdered sugar. Occident is a brand of bread flour. Clear Jel is a cornstarch thickener.</footer></main>
+<dialog id="d" aria-labelledby="dt"><div class="bar"><button id="p">Previous</button><button id="nx">Next</button><button id="pr">Print</button><button id="x">Close</button></div><div class="b" id="b"></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let R=[],V=[],cur=null;
+const draw=()=>{const w=$('s').value.toLowerCase().split(/\s+/).filter(Boolean),c=$('c').value;
+V=R.filter(r=>(!c||r.c===c)&&w.every(x=>r.x.includes(x)));
+$('n').textContent=V.length?`${V.length} of ${R.length} recipes`:'No recipes match. Try a shorter search or another category.';
+const g={};V.forEach(r=>(g[r.c]??=[]).push(r));
+$('l').innerHTML=Object.entries(g).map(([k,a])=>`<section><h2>${e(k)}</h2><div class="g">${a.map(r=>`<button data-id="${e(r.id)}"><b>${e(r.t)}</b>${r.by?`<small>${e(r.by)}</small>`:''}</button>`).join('')}</div></section>`).join('')};
+const show=r=>{cur=r;const F=r.ph,cap=k=>F.length<2?'Original':/cookbook/.test(r.pos)?(k?'Next page':'First page'):k?'Back':'Front';
+$('b').innerHTML=`<h2 id="dt">${e(r.t)}</h2><p class="m">${[r.c,r.by&&'From '+r.by,r.y].filter(Boolean).map(e).join(' · ')}</p>
+${r.q.length?`<div class="q"><p><b>Hard to read or missing on the card</b></p>${r.q.map(q=>`<p>${e(q)}</p>`).join('')}</div>`:''}
+<div class="two"><div><h3>Ingredients</h3><ul>${r.i.map(i=>i[0]==='#'?`<li class="h">${e(i.slice(1))}</li>`:`<li>${e(i)}</li>`).join('')}</ul></div><div><h3>Directions</h3>${r.s.length?r.s.map(s=>`<p>${e(s)}</p>`).join(''):'<p>None written on the card.</p>'}${r.n.length?`<h3>Notes</h3>${r.n.map(s=>`<p>${e(s)}</p>`).join('')}`:''}</div></div>
+<h3 class="o">Original photo</h3><p class="m o">Tap a photo to zoom.</p>${F.map((p,k)=>`<figure><figcaption>${cap(k)} </figcaption><div><img loading="lazy" src="photos/${e(r.im[k])}.jpg" alt="${cap(k)} of the card for ${e(r.t)}"></div></figure>`).join('')}`;
+const i=V.indexOf(r);$('p').disabled=i<1;$('nx').disabled=i<0||i>=V.length-1;if(!$('d').open)$('d').showModal();$('d').scrollTop=0};
+const route=()=>{const r=R.find(r=>r.id===location.hash.slice(1));if(r){if(r!==cur)show(r)}else if($('d').open)$('d').close()};
+const go=r=>{show(r);location.hash=r.id};
+$('l').onclick=v=>{const b=v.target.closest('button');if(b)go(R.find(r=>r.id===b.dataset.id))};
+$('p').onclick=()=>go(V[V.indexOf(cur)-1]);$('nx').onclick=()=>go(V[V.indexOf(cur)+1]);$('pr').onclick=()=>print();$('x').onclick=()=>$('d').close();
+$('d').onclick=v=>{if(v.target===$('d'))$('d').close();if(v.target.tagName==='IMG')v.target.closest('figure').classList.toggle('z')};
+$('d').onclose=()=>{cur=null;history.replaceState(null,'','#');draw()};
+for(const i of['s','c'])$(i).addEventListener('input',draw);addEventListener('hashchange',route);
+fetch('recipes.json').then(r=>r.json()).then(a=>{R=a;R.forEach(r=>r.x=[r.t,r.c,r.by,...r.i].join(' ').toLowerCase());
+$('c').innerHTML+=[...new Set(R.map(r=>r.c))].map(c=>`<option>${e(c)}</option>`).join('');draw();route()}).catch(()=>{$('n').textContent="The recipes didn't load. Reload the page to try again."});
+}</script></body></html>
