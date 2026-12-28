@@ -1,6 +1,6 @@
-# Mom's recipes
+# Greiner Recipes
 
-A searchable collection of Mom's recipe cards, clippings and cookbook favorites, with a photo of each original.
+A searchable collection of our family's recipe cards, clippings and cookbook favorites, with a photo of each original.
 
 - `index.html` is the whole site.
 - `recipes.json` holds the recipes.
