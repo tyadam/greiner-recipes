@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Add a recipe - Greiner Recipes</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23b3202c%27/><path d=%27M5 8h22v17H5z%27 fill=%27%23fff%27/><path d=%27M5 13h22%27 stroke=%27%23b3202c%27 stroke-width=%272%27/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1615);--ink:light-dark(#26201f,#f3ebe8);--dim:light-dark(#6a5f5c,#b9aca7);--line:light-dark(#b9d3ea,#3b4a5a);--red:light-dark(#b3202c,#ef7a80);--band:light-dark(#b3202c,#7d1620);--flag:light-dark(#fff0b8,#4d3f10);--in:light-dark(#fff,#272020);--edge:light-dark(#8b8f98,#7b7f88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Patrick Hand","Comic Sans MS",cursive;font-weight:400;line-height:1.1;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--band);color:#fff;padding-block:22px 18px}
+header .w{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(34px,6vw,48px)}header a{color:#fff;padding:10px 0}
+h2{font-size:28px;color:var(--red);border-bottom:2px solid var(--red);padding:22px 0 6px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;background:var(--in);border:1px solid var(--edge);border-radius:6px;padding:9px 11px}
+textarea{display:block;resize:vertical;min-height:76px}
+button,.pick{background:none;border:1px solid var(--edge);border-radius:6px;padding:9px 14px;cursor:pointer;min-height:44px;display:inline-block}
+button:hover,.pick:hover{border-color:var(--red)}button:disabled{opacity:.55;cursor:default}
+.go{background:var(--band);color:#fff;border-color:var(--band);font-weight:700;padding-inline:24px}
+:focus-visible,.pick:focus-within{outline:3px solid #2f7fd0;outline-offset:2px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+label.l{display:block;font-weight:600;margin-bottom:12px}label.l span{font-weight:400;color:var(--dim)}label.l>*:last-child{margin-top:4px;font-weight:400}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dim{color:var(--dim);margin:0 0 12px}
+#ph{position:sticky;top:0;max-height:100dvh;overflow:auto;padding-bottom:16px}
+figure{margin:14px 0 0}figure .v{overflow:auto;max-height:66dvh;border:1px solid var(--line);border-radius:6px}figure img{display:block;width:100%;cursor:zoom-in}figure.z img{width:220%;max-width:none;cursor:zoom-out}
+figure .acts{margin-top:8px}
+#keep{display:none}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:#2f7fd0;flex:none;margin:0}
+.r{display:grid;gap:8px;margin-bottom:8px;grid-template-columns:84px 112px minmax(0,1fr) 44px}
+.r.h{grid-template-columns:minmax(0,1fr) 44px}.r.h input{font-weight:700}
+.r.s{grid-template-columns:22px minmax(0,1fr) 44px}.r.s b{padding-top:10px;color:var(--red)}
+.r button{padding:0;font-size:22px;line-height:1;height:44px}
+.head{color:var(--dim);font-size:14px;margin-bottom:2px}
+.end{border-top:2px solid var(--red);margin-top:26px;padding-top:12px}
+#msg,#gm{margin:12px 0 0}#msg:empty{display:none}.bad{background:var(--flag);border-radius:6px;padding:10px 14px}
+#msg button{margin-left:10px}
+footer{height:60px}
+#g{max-width:460px}#gm:empty{display:none}#sure{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:0}#ph{position:static;max-height:none}#keep{display:flex}#ph.pin{position:sticky;background:var(--bg);z-index:2;border-bottom:2px solid var(--red);padding-bottom:6px;margin-bottom:8px}#ph.pin>:not(#pics):not(#keep),#ph.pin figure .acts,#ph.pin figure~figure{display:none!important}#ph.pin figure{margin-top:6px}#ph.pin .v{max-height:30dvh}
+.r.i{grid-template-columns:minmax(0,2fr) minmax(0,3fr) 44px}.r.i .n{grid-column:1/-1;grid-row:2}.r.i{margin-bottom:16px}.head{display:none}}
+</style></head><body>
+<header><div class="w"><h1 id="h">Add a recipe</h1><a href="./">Back to the recipes</a></div></header>
+<main class="w">
+<form id="g" hidden><h2>Family passcode</h2><p class="dim">Adding recipes is for family. You only need to enter the passcode once on this device.</p>
+<label class="l" for="pc">Passcode<input id="pc" name="password" type="password" autocomplete="current-password" autocapitalize="none" maxlength="100"></label><label class="chk"><input type="checkbox" id="sh">Show the passcode</label><div class="acts"><button class="go" id="in">Continue</button></div><p id="gm" role="status"></p></form>
+<form id="f" autocomplete="off" novalidate hidden><div class="cols">
+<section id="ph"><h2>Photo</h2>
+<p class="dim">Take one of the front, and another of the back if it has writing.</p>
+<div class="acts"><label class="pick">Take a photo<input type="file" id="cam" accept="image/*" capture="environment"></label><label class="pick">Choose photos<input type="file" id="gal" accept="image/*" multiple></label></div>
+<p id="pm" class="dim" role="status" style="margin:10px 0 0"></p>
+<label class="chk" id="keep" hidden><input type="checkbox" id="pin">Keep the photo in view while I type</label>
+<div id="pics"></div></section>
+<div><h2>Recipe</h2>
+<label class="l">Recipe name<input id="t" maxlength="120"></label>
+<label class="l">Category<select id="c"><option value="">Choose a category</option></select></label>
+<div class="half"><label class="l">From <span>(optional)</span><input id="by" maxlength="120" placeholder="Who it came from"></label><label class="l">Makes <span>(optional)</span><input id="y" maxlength="120" placeholder="5 servings"></label></div>
+<h2>Ingredients</h2><div class="r i head" aria-hidden="true"><span>Amount</span><span>Measure</span><span>Ingredient</span></div>
+<div id="ing"></div><datalist id="units"></datalist>
+<div class="acts"><button type="button" id="ai">Add ingredient</button><button type="button" id="ah">Add heading</button></div>
+<h2>Instructions</h2><div id="st"></div><button type="button" id="as">Add step</button>
+<h2>Notes</h2><label class="l">Tips or changes <span>(optional)</span><textarea id="n" maxlength="4000"></textarea></label>
+<div class="end"><p class="dim">It goes on the family site as soon as you save, photos included. Anyone with the site's address can see it.</p>
+<div class="acts"><button class="go" id="save">Save recipe</button><button type="button" id="clr">Clear form</button><button type="button" id="del" hidden>Remove from the site</button><span id="sure" hidden>Remove this recipe for everyone? <button type="button" id="yes">Remove</button> <button type="button" id="no">Keep</button></span></div>
+<p id="msg" role="status"></p></div></div></div></form>
+</main><footer></footer>
+<script>{
+const $=i=>document.getElementById(i),KEY='greiner-add-draft',PASS='greiner-passcode',API='https://greiner-recipes-api.tyrellgreiner.workers.dev';
+const CATS=["Appetizers, dips & snacks","Breakfast & eggs","Breads & rolls","Soups & stews","Salads & dressings","Sandwiches, burgers & wraps","Beef & pork","Chicken & turkey","Casseroles","Pasta","Pizza & stromboli","Mountain pies","Sides & vegetables","Sauces, marinades & seasonings","Cakes & coffee cakes","Frostings & icings","Pies & crusts","Cookies & bars","Desserts & sweet snacks","Canning & freezing"];
+const UNITS=['cup','cups','Tbsp','tsp','oz','lb','pkg','can','stick','pinch','dash','clove','slices','qt','pint','gallon'];
+CATS.forEach(c=>$('c').add(new Option(c)));UNITS.forEach(u=>$('units').append(new Option(u)));
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const btn=(text,fn,label)=>{const b=el('button',{type:'button',textContent:text,onclick:fn});if(label)b.setAttribute('aria-label',label);return b};
+const uuid=()=>crypto.randomUUID();
+const blank=()=>({key:uuid(),edit:'',t:'',c:'',by:'',y:'',n:'',ing:[{a:'',u:'',n:''},{a:'',u:'',n:''},{a:'',u:'',n:''}],st:[''],ph:[]});
+const F=['t','c','by','y','n'];
+let S=blank(),busy=0,saving=false,pass='';try{pass=localStorage.getItem(PASS)||''}catch{}
+const gate=m=>{const need=m!=null||!pass;$('g').hidden=!need;$('f').hidden=need;$('gm').className=m?'bad':'';$('gm').textContent=m||''};
+// Every call to the server that keeps added recipes. A problem comes back as an Error whose message can be shown.
+const api=async(m,path,body,type)=>{let r;try{r=await fetch(API+path,{method:m,body,headers:m==='GET'?{}:{Authorization:'Bearer '+encodeURIComponent(pass),...(type&&{'Content-Type':type})}})}catch{throw Error("Can't reach the recipe box. Check your connection and try again.")}
+const d=await r.json().catch(()=>({}));if(r.status===401&&path!=='/check'){pass='';try{localStorage.removeItem(PASS)}catch{}gate('The passcode has changed. Enter the new one. What you typed is kept.')}
+if(!r.ok)throw Error(d.error||'Something went wrong. Try again.');return d};
+const say=(m,bad,undo)=>{$('msg').className=bad?'bad':'';$('msg').textContent=m;if(undo)$('msg').append(btn('Undo',()=>{undo();say('')}))};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const has=()=>F.some(k=>S[k].trim())||S.ph.length||S.st.some(s=>s.trim())||S.ing.some(i=>i.h!=null?i.h:i.a+i.u+i.n);
+const fld=(tag,val,label,set,p={})=>{const e=el(tag,{value:val,...p,oninput:()=>{set(e.value);keep()}});e.setAttribute('aria-label',label);return e};
+const cut=(arr,k,draw,what)=>{const[x]=arr.splice(k,1);if(!arr.length)arr.push(arr===S.st?'':{a:'',u:'',n:''});draw();keep();say(what+' removed.',0,()=>{arr.splice(k,0,x);draw();keep()})};
+const drawI=at=>{$('ing').replaceChildren(...S.ing.map((x,k)=>{const no=k+1,del=btn('×',()=>cut(S.ing,k,drawI,x.h!=null?'Heading':'Ingredient'),'Remove line '+no);
+const enter=v=>{if(v.key==='Enter'){v.preventDefault();S.ing.splice(k+1,0,{a:'',u:'',n:''});drawI(k+1);keep()}};
+if(x.h!=null)return el('div',{className:'r h'},fld('input',x.h,'Heading, line '+no,v=>x.h=v,{placeholder:'Heading, such as Topping',onkeydown:enter,maxLength:200}),del);
+const u=fld('input',x.u,'Measure, line '+no,v=>x.u=v,{placeholder:'cups',maxLength:40,onkeydown:enter});u.setAttribute('list','units');
+return el('div',{className:'r i'},fld('input',x.a,'Amount, line '+no,v=>x.a=v,{placeholder:'1 1/2',maxLength:40,onkeydown:enter}),u,fld('input',x.n,'Ingredient, line '+no,v=>x.n=v,{className:'n',placeholder:'Ingredient',maxLength:300,onkeydown:enter}),del)}));
+if(at!=null)$('ing').children[at]?.querySelector('input').focus()};
+const drawS=at=>{$('st').replaceChildren(...S.st.map((x,k)=>el('div',{className:'r s'},el('b',{textContent:k+1+'.'}),fld('textarea',x,'Step '+(k+1),v=>S.st[k]=v,{maxLength:4000}),btn('×',()=>cut(S.st,k,drawS,'Step'),'Remove step '+(k+1)))));
+if(at!=null)$('st').children[at]?.querySelector('textarea').focus()};
+const src=id=>API+'/photos/'+encodeURIComponent(id);
+const drawP=()=>{$('keep').hidden=!S.ph.length;if(!S.ph.length){$('pin').checked=false;$('ph').className=''}
+$('pics').replaceChildren(...S.ph.map((id,k)=>{const im=el('img',{src:src(id),alt:'Recipe photo '+(k+1),title:'Tap to zoom'}),f=el('figure',{},el('div',{className:'v'},im),el('div',{className:'acts'},btn('Turn',()=>turn(id),'Turn photo '+(k+1)),btn('Remove',()=>{S.ph.splice(k,1);drawP();keep();say('Photo removed.',0,()=>{S.ph.splice(k,0,id);drawP();keep()})},'Remove photo '+(k+1))));im.onclick=()=>f.classList.toggle('z');return f}))};
+const fill=()=>{F.forEach(k=>$(k).value=S[k]);$('del').hidden=!S.edit;$('sure').hidden=true;$('h').textContent=S.edit?'Edit recipe':'Add a recipe';$('save').textContent=S.edit?'Save changes':'Save recipe';$('clr').textContent=S.edit?'Cancel editing':'Clear form';drawI();drawS();drawP()};
+// Photos are redrawn at a sensible size, which also drops the location a phone stores inside them.
+const shrink=async(blob,deg=0)=>{const b=await createImageBitmap(blob,{imageOrientation:'from-image'}),z=Math.min(1,1800/Math.max(b.width,b.height)),w=Math.round(b.width*z),h=Math.round(b.height*z),c=el('canvas',deg?{width:h,height:w}:{width:w,height:h}),g=c.getContext('2d');
+if(deg){g.translate(h,0);g.rotate(Math.PI/2)}g.drawImage(b,0,0,w,h);b.close();return new Promise((y,n)=>c.toBlob(o=>o?y(o):n(Error('blank')),'image/jpeg',.84))};
+const lock=()=>{$('save').disabled=busy>0||saving};
+const work=async(m,fn)=>{busy++;lock();$('pm').textContent=m;try{await fn();$('pm').textContent=''}catch(x){$('pm').textContent=x.message}busy--;lock()};
+const add=async v=>{const fs=[...v.target.files],to=S;v.target.value='';for(const[k,f]of fs.entries())await work(fs.length>1?`Adding photo ${k+1} of ${fs.length}…`:'Adding the photo…',async()=>{
+const b=await shrink(f).catch(()=>{throw Error("This photo's format can't be opened here. Try a JPEG, or take the photo again.")});const a=await api('POST','/photos',b,'image/jpeg');to.ph.push(a.id);if(to===S){drawP();keep()}})};
+const turn=id=>{const to=S;return work('Turning the photo…',async()=>{const r=await fetch(src(id));if(!r.ok)throw Error("The photo didn't load. Check your connection and try again.");const a=await api('POST','/photos',await shrink(await r.blob(),90),'image/jpeg'),k=to.ph.indexOf(id);if(k>=0){to.ph[k]=a.id;if(to===S){drawP();keep()}}})};
+const reset=s=>{S=s;fill();keep()};
+const clean=()=>({title:S.t.trim(),category:S.c,from:S.by.trim(),makes:S.y.trim(),notes:S.n.trim(),ingredients:S.ing.map(i=>i.h!=null?{heading:i.h.trim()}:{amount:i.a.trim(),measure:i.u.trim(),name:i.n.trim()}).filter(i=>i.heading||i.amount||i.measure||i.name),steps:S.st.map(s=>s.trim()).filter(Boolean),photos:[...S.ph]});
+$('f').onsubmit=async v=>{v.preventDefault();if(busy||saving)return;const d=clean(),bad=(m,i)=>{say(m,1);$(i)?.focus()};
+if(!d.title)return bad('Give the recipe a name first.','t');
+if(!d.category)return bad('Choose a category.','c');if(!d.ingredients.length||!d.steps.length)return bad('Add the ingredients and at least one instruction.');
+const un=d.ingredients.find(i=>i.heading==null&&!i.name);if(un)return bad(`"${[un.amount,un.measure].filter(Boolean).join(' ')}" has no ingredient beside it.`);
+saving=true;lock();say('Saving…');try{const a=await api('PUT','/recipes/'+S.key,JSON.stringify(d),'application/json');S=blank();keep();location.href='./#'+a.slug;return}
+catch(x){say(x.message+" Your recipe is still here.",1)}saving=false;lock()};
+$('clr').onclick=()=>{if(busy||saving)return;if(S.edit){const e=S.edit;S=blank();keep();location.href='./#'+e;return}if(!has())return;const s=S;reset(blank());say('Form cleared.',0,()=>reset(s))};
+$('del').onclick=()=>{$('del').hidden=true;$('sure').hidden=false};$('no').onclick=()=>{$('del').hidden=false;$('sure').hidden=true};
+$('yes').onclick=async()=>{if(busy||saving)return;saving=true;lock();try{await api('DELETE','/recipes/'+S.key);S=blank();keep();location.href='./';return}catch(x){say(x.message,1)}saving=false;lock()};
+const open=d=>({key:d.id,edit:d.slug,t:d.title,c:d.category,by:d.from,y:d.makes,n:d.notes,ing:d.ingredients.map(i=>i.heading!=null?{h:i.heading}:{a:i.amount,u:i.measure,n:i.name}),st:[...d.steps],ph:[...d.photos]});
+$('g').onsubmit=async v=>{v.preventDefault();const t=$('pc').value.trim();if(!t)return gate('Enter the passcode first.');pass=t;$('in').disabled=true;$('gm').className='';$('gm').textContent='Checking…';try{await api('POST','/check');try{localStorage.setItem(PASS,pass)}catch{}$('pc').value='';gate();scrollTo(0,0)}catch(x){pass='';gate(x.message)}$('in').disabled=false};
+$('sh').onchange=()=>$('pc').type=$('sh').checked?'text':'password';
+F.forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).value;keep()}));
+$('ai').onclick=()=>{S.ing.push({a:'',u:'',n:''});drawI(S.ing.length-1);keep()};$('ah').onclick=()=>{S.ing.push({h:''});drawI(S.ing.length-1);keep()};$('as').onclick=()=>{S.st.push('');drawS(S.st.length-1);keep()};
+$('cam').onchange=$('gal').onchange=add;$('pin').onchange=()=>$('ph').className=$('pin').checked?'pin':'';
+const good=s=>s&&s.key&&Array.isArray(s.ing)&&Array.isArray(s.st)&&Array.isArray(s.ph)&&F.every(k=>typeof s[k]==='string');
+const boot=async()=>{const want=location.hash.slice(1);let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(good(s)&&(s.edit||'')===want)S={...blank(),...s};
+else if(want){$('save').disabled=true;say('Opening the recipe…');try{const d=(await api('GET','/recipes')).find(x=>x.slug===want);if(!d)throw Error("That recipe isn't on the site any more.");S=open(d);say('')}catch(x){fill();gate();lock();say(x.message,1);return}}
+fill();gate();lock()};
+fill();gate();boot();addEventListener('hashchange',boot);
+}</script></body></html>

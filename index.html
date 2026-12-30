@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",
 h1,h2,h3{font-family:"Patrick Hand","Comic Sans MS",cursive;font-weight:400;line-height:1.1;margin:0}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 header{background:var(--band);color:#fff;padding-block:28px 22px}
-h1{font-size:clamp(36px,6vw,52px)}header p{margin:8px 0 18px;max-width:64ch}
+h1{font-size:clamp(36px,6vw,52px)}header p{margin:8px 0 14px;max-width:64ch}.add{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-bottom:16px;border-radius:6px;background:#fff;color:#b3202c;font-weight:700;text-decoration:none}.bar a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:0 14px}[hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit;min-height:44px}
 :focus-visible{outline:3px solid #2f7fd0;outline-offset:2px}
 .f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
@@ -42,25 +42,28 @@ figure{margin:12px 0}figcaption{color:var(--dim);font-size:14px;margin-bottom:4p
 footer{padding:36px 0 60px;color:var(--dim);font-size:14px}
 </style></head><body>
 <header><div class="w"><h1>Greiner Recipes</h1>
-<p>Mom's cards, clippings and cookbook favorites, all in one place. Every recipe has a photo of the original.</p>
+<p>Mom's cards, clippings and cookbook favorites, all in one place. Most have a photo of the original.</p>
+<a class="add" href="add.html">Add a recipe</a>
 <div class="f"><input id="s" type="search" placeholder="Search a name, ingredient or person" aria-label="Search recipes"><select id="c" aria-label="Category"><option value="">All categories</option></select></div>
 </div></header>
-<main class="w"><p id="n" role="status">Opening the recipe box…</p><div id="l"></div>
+<main class="w"><p id="n" role="status">Opening the recipe box…</p><p id="off" hidden>Recipes added by the family didn't load. Reload the page to try again.</p><div id="l"></div>
 <footer>10x sugar is powdered sugar. Occident is a brand of bread flour. Clear Jel is a cornstarch thickener.</footer></main>
-<dialog id="d" aria-labelledby="dt"><div class="bar"><button id="p">Previous</button><button id="nx">Next</button><button id="pr">Print</button><button id="x">Close</button></div><div class="b" id="b"></div></dialog>
+<dialog id="d" aria-labelledby="dt"><div class="bar"><button id="p">Previous</button><button id="nx">Next</button><button id="pr">Print</button><a id="ed" hidden>Edit</a><button id="x">Close</button></div><div class="b" id="b"></div></dialog>
 <script>{
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-let R=[],V=[],cur=null;
+let R=[],V=[],cur=null;const API='https://greiner-recipes-api.tyrellgreiner.workers.dev';
+const key=r=>r.x=[r.t,r.c,r.by,...r.i].join(' ').toLowerCase();
 const draw=()=>{const w=$('s').value.toLowerCase().split(/\s+/).filter(Boolean),c=$('c').value;
 V=R.filter(r=>(!c||r.c===c)&&w.every(x=>r.x.includes(x)));
 $('n').textContent=V.length?`${V.length} of ${R.length} recipes`:'No recipes match. Try a shorter search or another category.';
 const g={};V.forEach(r=>(g[r.c]??=[]).push(r));
 $('l').innerHTML=Object.entries(g).map(([k,a])=>`<section><h2>${e(k)}</h2><div class="g">${a.map(r=>`<button data-id="${e(r.id)}"><b>${e(r.t)}</b>${r.by?`<small>${e(r.by)}</small>`:''}</button>`).join('')}</div></section>`).join('')};
-const show=r=>{cur=r;const F=r.ph,cap=k=>F.length<2?'Original':/cookbook/.test(r.pos)?(k?'Next page':'First page'):k?'Back':'Front';
+const show=r=>{cur=r;const F=r.ph,cap=k=>F.length<2?'Original':r.pos==='added'?'Photo '+(k+1):/cookbook/.test(r.pos)?(k?'Next page':'First page'):k?'Back':'Front';
 $('b').innerHTML=`<h2 id="dt">${e(r.t)}</h2><p class="m">${[r.c,r.by&&'From '+r.by,r.y].filter(Boolean).map(e).join(' · ')}</p>
 ${r.q.length?`<div class="q"><p><b>Hard to read or missing on the card</b></p>${r.q.map(q=>`<p>${e(q)}</p>`).join('')}</div>`:''}
 <div class="two"><div><h3>Ingredients</h3><ul>${r.i.map(i=>i[0]==='#'?`<li class="h">${e(i.slice(1))}</li>`:`<li>${e(i)}</li>`).join('')}</ul></div><div><h3>Directions</h3>${r.s.length?r.s.map(s=>`<p>${e(s)}</p>`).join(''):'<p>None written on the card.</p>'}${r.n.length?`<h3>Notes</h3>${r.n.map(s=>`<p>${e(s)}</p>`).join('')}`:''}</div></div>
-<h3 class="o">Original photo</h3><p class="m o">Tap a photo to zoom.</p>${F.map((p,k)=>`<figure><figcaption>${cap(k)} </figcaption><div><img loading="lazy" src="photos/${e(r.im[k])}.jpg" alt="${cap(k)} of the card for ${e(r.t)}"></div></figure>`).join('')}`;
+${F.length?'<h3 class="o">Original photo</h3><p class="m o">Tap a photo to zoom.</p>':''}${F.map((p,k)=>`<figure><figcaption>${cap(k)} </figcaption><div><img loading="lazy" src="${r.pos==='added'?API+'/photos/'+e(p):`photos/${e(r.im[k])}.jpg`}" alt="${cap(k)} of the card for ${e(r.t)}"></div></figure>`).join('')}`;
+$('ed').hidden=r.pos!=='added';$('ed').href='add.html#'+r.id;
 const i=V.indexOf(r);$('p').disabled=i<1;$('nx').disabled=i<0||i>=V.length-1;if(!$('d').open)$('d').showModal();$('d').scrollTop=0};
 const route=()=>{const r=R.find(r=>r.id===location.hash.slice(1));if(r){if(r!==cur)show(r)}else if($('d').open)$('d').close()};
 const go=r=>{show(r);location.hash=r.id};
@@ -69,6 +72,9 @@ $('p').onclick=()=>go(V[V.indexOf(cur)-1]);$('nx').onclick=()=>go(V[V.indexOf(cu
 $('d').onclick=v=>{if(v.target===$('d'))$('d').close();if(v.target.tagName==='IMG')v.target.closest('figure').classList.toggle('z')};
 $('d').onclose=()=>{cur=null;history.replaceState(null,'','#');draw()};
 for(const i of['s','c'])$(i).addEventListener('input',draw);addEventListener('hashchange',route);
-fetch('recipes.json').then(r=>r.json()).then(a=>{R=a;R.forEach(r=>r.x=[r.t,r.c,r.by,...r.i].join(' ').toLowerCase());
-$('c').innerHTML+=[...new Set(R.map(r=>r.c))].map(c=>`<option>${e(c)}</option>`).join('');draw();route()}).catch(()=>{$('n').textContent="The recipes didn't load. Reload the page to try again."});
+const more=async()=>{try{const q=await fetch(API+'/recipes');if(!q.ok)throw 0;const C=[...new Set(R.map(r=>r.c))],a=(await q.json()).map(d=>({id:d.slug,t:d.title,c:d.category,by:d.from,y:d.makes&&'Makes '+d.makes,pos:'added',q:[],ph:d.photos,im:d.photos,s:d.steps,
+n:d.notes.split('\n').map(x=>x.trim()).filter(Boolean),i:d.ingredients.map(i=>i.heading!=null?'#'+i.heading:[i.amount,i.measure,i.name].filter(Boolean).join(' '))}));
+a.forEach(key);R=[...R,...a].sort((x,y)=>C.indexOf(x.c)-C.indexOf(y.c)||x.t.toLowerCase().localeCompare(y.t.toLowerCase()));draw();route()}catch{$('off').hidden=false}};
+fetch('recipes.json').then(r=>r.json()).then(a=>{R=a;R.forEach(key);
+$('c').innerHTML+=[...new Set(R.map(r=>r.c))].map(c=>`<option>${e(c)}</option>`).join('');draw();route();more()}).catch(()=>{$('n').textContent="The recipes didn't load. Reload the page to try again."});
 }</script></body></html>
